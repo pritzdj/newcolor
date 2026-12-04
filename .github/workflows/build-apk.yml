@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,3 +28,11 @@ jobs:
         with:
           name: ProPrompter-apk
           path: app/build/outputs/apk/release/*.apk
+
+      - name: Publish APK to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk ProPrompter.apk
+          gh release delete proprompter-latest --yes --cleanup-tag || true
+          gh release create proprompter-latest ProPrompter.apk --target "$GITHUB_SHA" --title "ProPrompter build" --notes "Automated build" --prerelease
