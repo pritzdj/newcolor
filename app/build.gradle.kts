@@ -11,8 +11,8 @@ android {
         applicationId = "com.pritz.gnestock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     signingConfigs {
@@ -35,13 +35,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    androidResources { noCompress += listOf("woff2", "webp") }
+    sourceSets["main"].assets.srcDirs("src/main/assets", "../shared")
+    androidResources { noCompress += listOf("woff2", "webp", "png") }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 
 dependencies {
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.activity:activity-ktx:1.10.1")
+    implementation("androidx.webkit:webkit:1.14.0")
 }
 
 kotlin {

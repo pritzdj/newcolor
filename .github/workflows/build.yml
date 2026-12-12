@@ -1,4 +1,4 @@
-name: Build GNE Stock APK
+name: Build GNE Stock (Android + web)
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Build
+      - name: Build APK
         run: |
           chmod +x gradlew
           echo "sdk.dir=$ANDROID_HOME" > local.properties
@@ -35,4 +35,15 @@ jobs:
         run: |
           cp app/build/outputs/apk/release/app-release.apk GNE-Stock.apk
           gh release delete gne-stock-latest --yes --cleanup-tag || true
-          gh release create gne-stock-latest GNE-Stock.apk --target "$GITHUB_SHA" --title "GNE Stock build" --notes "Garden of North East stock app, offline Android build" --prerelease
+          gh release create gne-stock-latest GNE-Stock.apk --target "$GITHUB_SHA" --title "GNE Stock build" --notes "Garden of North East: Android app synced through Firebase" --prerelease
+
+      - name: Publish the web version (gne-web branch, served by GitHub Pages)
+        run: |
+          cd shared/web
+          touch .nojekyll
+          git init -q -b gne-web
+          git config user.name "GNE build"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -qm "Web version from $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gne-web
