@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.GNE" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/garden_dark</item>
+        <item name="android:colorPrimary">@color/garden</item>
+        <item name="android:colorAccent">#E9C868</item>
+    </style>
+</resources>

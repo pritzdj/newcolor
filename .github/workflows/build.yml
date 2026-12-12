@@ -1,0 +1,38 @@
+name: Build GNE Stock APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleRelease --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GNE-Stock-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Publish APK to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk GNE-Stock.apk
+          gh release delete gne-stock-latest --yes --cleanup-tag || true
+          gh release create gne-stock-latest GNE-Stock.apk --target "$GITHUB_SHA" --title "GNE Stock build" --notes "Garden of North East stock app, offline Android build" --prerelease
