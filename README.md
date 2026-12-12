@@ -1,9 +1,10 @@
 # GNE Stock (Android)
 
-Offline Android app for the Garden of North East tea ledger: loose stock by batch, packed stock,
-customers, orders, payments, GST invoices and branded label printing.
+Android app for the Garden of North East tea ledger. It opens the live ledger on claude.ai,
+so the phone, the web version and the desktop app all show the same data.
 
-- The interface is bundled in `app/src/main/assets/www` and runs in its on-device mode.
-- Data is stored on the phone only. Use **Settings → Save backup file** regularly.
-- Printing uses Android's print system (Wi-Fi printers, Save as PDF).
+- Sign in once with your Claude account (use "Continue with email"; Google sign-in is
+  usually blocked inside apps). The app keeps you signed in.
+- Label sheets and invoices the ledger saves can be printed straight from the phone or saved as files.
+- Needs an internet connection.
 - Every push builds an APK; the newest is on the `gne-stock-latest` release.
